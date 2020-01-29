@@ -1,7 +1,6 @@
 package apm
 
 import (
-	"log"
 	"net/rpc"
 
 	"github.com/hashicorp/go-plugin"
@@ -36,7 +35,6 @@ type RPCServer struct {
 }
 
 func (s *RPCServer) SetConfig(config map[string]string, resp *error) error {
-	log.Printf("config: %v", config)
 	err := s.Impl.SetConfig(config)
 	*resp = err
 	return err
@@ -45,7 +43,6 @@ func (s *RPCServer) SetConfig(config map[string]string, resp *error) error {
 func (s *RPCServer) Query(q string, resp *float64) error {
 	r, err := s.Impl.Query(q)
 	if err != nil {
-		log.Println("failed to query x2")
 		return err
 	}
 	*resp = r
