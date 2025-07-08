@@ -2,8 +2,7 @@
 # SPDX-License-Identifier: MPL-2.0
 
 job "invalid-source-not-string" {
-  datacenters = ["dc1"]
-  type        = "batch"
+  type = "batch"
 
   group "test" {
     scaling {
